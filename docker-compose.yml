@@ -1,0 +1,24 @@
+version: "3.8"
+
+services:
+  anastasiyabogomolova:
+    image: nginx:alpine
+    container_name: anastasiyabogomolova
+    restart: always
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+    networks:
+      - traefik-proxy
+    labels:
+      - "traefik.enable=true"
+      # Роутер для HTTPS
+      - "traefik.http.routers.anastasiyabogomolova.rule=Host(`anastasiyabogomolova.ru`)"
+      - "traefik.http.routers.anastasiyabogomolova.entrypoints=https"
+      - "traefik.http.routers.anastasiyabogomolova.tls=true"
+      - "traefik.http.routers.anastasiyabogomolova.tls.certresolver=cloudflare"
+      # Сервис
+      - "traefik.http.services.anastasiyabogomolova.loadbalancer.server.port=80"
+
+networks:
+  traefik-proxy:
+    external: true
