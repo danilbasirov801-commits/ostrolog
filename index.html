@@ -1,326 +1,356 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Анастасия Богомолова — астролог</title>
+    <title>Анастасия Богомолова — твоя подружка астролог</title>
+    <meta name="description" content="Астролог Анастасия Богомолова: натальная карта, соляр, синастрия, лунар и другие разборы. Покажу, как планеты влияют на твои деньги, отношения и реализацию." />
+    <meta property="og:title" content="Анастасия Богомолова — твоя подружка астролог" />
+    <meta property="og:description" content="Звёзды привели тебя сюда не просто так ✦ Натальная карта, соляр, синастрия и ещё 12 разборов." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="img/2.jpg" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪐</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <noscript><style>.welcome{display:none}</style></noscript>
 </head>
 <body>
 
-    <div class="container">
+    <!-- ============ ПРИВЕТСТВЕННЫЙ ЭКРАН ============ -->
+    <div class="welcome" id="welcome" aria-hidden="true">
+        <div class="welcome-stars" id="welcomeStars"></div>
+        <div class="welcome-inner">
+            <div class="welcome-moon">
+                <svg viewBox="0 0 120 120" width="130" height="130">
+                    <defs>
+                        <radialGradient id="moonG" cx="38%" cy="35%" r="75%">
+                            <stop offset="0%" stop-color="#f3ecff"/>
+                            <stop offset="55%" stop-color="#c9b3f7"/>
+                            <stop offset="100%" stop-color="#7c4dd4"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="60" cy="60" r="42" fill="url(#moonG)"/>
+                    <circle cx="46" cy="48" r="7" fill="rgba(90,50,160,.28)"/>
+                    <circle cx="68" cy="66" r="10" fill="rgba(90,50,160,.22)"/>
+                    <circle cx="72" cy="42" r="4.5" fill="rgba(90,50,160,.25)"/>
+                </svg>
+                <span class="orbit-ring"></span>
+                <span class="orbit-planet">🪐</span>
+                <span class="orbit-spark">✦</span>
+            </div>
+            <p class="welcome-kicker">загадай желание — увидела падающую звезду?</p>
+            <h1 class="welcome-title">АНАСТАСИЯ<br/>БОГОМОЛОВА</h1>
+            <p class="welcome-sub">твоя подружка астролог</p>
+            <p class="welcome-text">Звёзды привели тебя сюда не просто так.<br/>Погнали разбираться, что они хотят тебе сказать?</p>
+            <button class="welcome-btn" id="welcomeEnter" type="button">Открыть звёздную карту <span>✦</span></button>
+        </div>
+        <p class="welcome-hint">нажми на кнопку, чтобы войти в космос</p>
+    </div>
 
-        <!-- ============= ШАПКА ============= -->
+    <!-- ============ АНИМАЦИЯ ПЕРЕКЛЮЧЕНИЯ ТЕМЫ (луна / солнце) ============ -->
+    <div class="veil" aria-hidden="true"></div>
+    <div class="celestial" aria-hidden="true">
+        <svg class="celestial-moon" viewBox="0 0 120 120" width="140" height="140">
+            <defs>
+                <radialGradient id="cmG" cx="38%" cy="35%" r="75%">
+                    <stop offset="0%" stop-color="#ffffff"/>
+                    <stop offset="55%" stop-color="#d9c6ff"/>
+                    <stop offset="100%" stop-color="#8b5cf6"/>
+                </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="44" fill="url(#cmG)"/>
+            <circle cx="47" cy="47" r="7" fill="rgba(90,50,160,.25)"/>
+            <circle cx="70" cy="68" r="10" fill="rgba(90,50,160,.2)"/>
+            <circle cx="74" cy="43" r="4.5" fill="rgba(90,50,160,.22)"/>
+        </svg>
+        <svg class="celestial-sun" viewBox="0 0 140 140" width="160" height="160">
+            <defs>
+                <radialGradient id="csG" cx="42%" cy="38%" r="70%">
+                    <stop offset="0%" stop-color="#fff9d9"/>
+                    <stop offset="50%" stop-color="#ffe08a"/>
+                    <stop offset="100%" stop-color="#f7a828"/>
+                </radialGradient>
+            </defs>
+            <g class="sun-rays">
+                <g stroke="#f7a828" stroke-width="7" stroke-linecap="round">
+                    <line x1="70" y1="4" x2="70" y2="24"/><line x1="70" y1="116" x2="70" y2="136"/>
+                    <line x1="4" y1="70" x2="24" y2="70"/><line x1="116" y1="70" x2="136" y2="70"/>
+                    <line x1="24" y1="24" x2="38" y2="38"/><line x1="102" y1="102" x2="116" y2="116"/>
+                    <line x1="116" y1="24" x2="102" y2="38"/><line x1="38" y1="102" x2="24" y2="116"/>
+                </g>
+            </g>
+            <circle cx="70" cy="70" r="34" fill="url(#csG)"/>
+            <circle cx="60" cy="62" r="5" fill="rgba(200,120,20,.35)"/>
+            <circle cx="80" cy="78" r="6.5" fill="rgba(200,120,20,.3)"/>
+        </svg>
+    </div>
+
+    <div class="page" id="top">
+
+        <!-- ============ ШАПКА ============ -->
         <header class="header">
-            <div class="logo">
-                АНАСТАСИЯ БОГОМОЛОВА <em>твоя подружка астролог</em>
+            <div class="container header-inner">
+                <a class="logo" href="#top">
+                    <span class="logo-mark">✦</span>
+                    <span class="logo-text">АНАСТАСИЯ <em>твоя подружка астролог</em></span>
+                </a>
+                <nav class="nav">
+                    <a href="#services">услуги</a>
+                    <a href="#order">как заказать</a>
+                    <a href="#contacts">контакты</a>
+                </nav>
+                <button class="theme-toggle" id="themeToggle" type="button" aria-label="Переключить тему" title="Сменить день и ночь">
+                    <span class="toggle-stars">✦ ⋆ ✦</span>
+                    <span class="toggle-knob">
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="15" height="15" fill="none">
+                            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" fill="currentColor"/>
+                        </svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="15" height="15" fill="none">
+                            <circle cx="12" cy="12" r="4.4" fill="currentColor"/>
+                            <g stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                                <line x1="12" y1="2" x2="12" y2="4.4"/><line x1="12" y1="19.6" x2="12" y2="22"/>
+                                <line x1="2" y1="12" x2="4.4" y2="12"/><line x1="19.6" y1="12" x2="22" y2="12"/>
+                                <line x1="4.9" y1="4.9" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="19.1" y2="19.1"/>
+                                <line x1="19.1" y1="4.9" x2="17.4" y2="6.6"/><line x1="6.6" y1="17.4" x2="4.9" y2="19.1"/>
+                            </g>
+                        </svg>
+                    </span>
+                </button>
             </div>
         </header>
 
-        <!-- ============= ГЛАВНЫЙ БЛОК (текст + фото справа) ============= -->
+        <!-- ============ ХИРО ============ -->
         <section class="hero">
-            <div class="hero-text">
-                <h1>
-                    Привет! Меня зовут <strong>Анастасия</strong>.<br />
-                    <span>Я рада, что звёзды привели вас на этот сайт.</span>
-                </h1>
-                <div class="bio">
-                    Уже 5 лет я помогаю людям находить опору в себе через язык планет и цифр.<br />
-                    Я не просто астролог, а ваш проводник в мир осознанности.<br />
-                    <strong>Я не гадаю и не пугаю «кармой».</strong> Я показываю, как планеты влияют на ваши деньги,
-                    отношения, реализацию и жизнь в целом.
+            <div class="hero-stars" id="heroStars"></div>
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <span class="hero-badge reveal">🪐 астрология без скуки и страшилок</span>
+                    <h1 class="hero-title reveal" style="--d:.08s">
+                        Привет! Я <span class="grad">Анастасия</span> —<br/>
+                        и звёзды привели тебя<br class="br-desk"/> сюда <span class="grad-2">не просто так</span>
+                    </h1>
+                    <p class="hero-bio reveal" style="--d:.16s">
+                        Уже 5 лет я помогаю находить опору в себе через язык планет и цифр.
+                        Я не гадаю и не пугаю «кармой» — я показываю, как планеты влияют
+                        на твои деньги, отношения, реализацию и жизнь в целом.
+                    </p>
+                    <div class="hero-cta reveal" style="--d:.24s">
+                        <a class="btn btn-primary" href="#services">Выбрать разбор <span>✦</span></a>
+                        <a class="btn btn-ghost" href="https://t.me/Anastasiya_Bogomolova" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+                    </div>
+                    <div class="hero-stats reveal" style="--d:.32s">
+                        <div class="stat"><b>5 лет</b><span>практики</span></div>
+                        <div class="stat"><b>14</b><span>видов разборов</span></div>
+                        <div class="stat"><b>0</b><span>«кармы» и пугалок</span></div>
+                    </div>
+                </div>
+
+                <div class="hero-photo reveal" style="--d:.2s">
+                    <div class="photo-card">
+                        <img src="img/2.jpg" alt="Анастасия Богомолова — астролог" />
+                        <span class="float-chip chip-1">✨ вайб</span>
+                        <span class="float-chip chip-2">🌙 луна</span>
+                        <span class="float-chip chip-3">💫 деньги</span>
+                    </div>
                 </div>
             </div>
+            <div class="hero-scroll">
+                <span>скролль вниз</span>
+                <i></i>
+            </div>
+        </section>
 
-            <div class="hero-photo">
-                <div class="photo-wrapper">
-                    <img src="img/2.jpg" alt="Анастасия Богомолова" />
+        <!-- ============ БЕГУЩАЯ СТРОКА ============ -->
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <span>натальная карта ✦ соляр ✦ синастрия ✦ лунар ✦ карма и предназначение ✦ карьера и финансы ✦ денежный прогноз ✦ детская карта ✦&nbsp;</span>
+                <span>натальная карта ✦ соляр ✦ синастрия ✦ лунар ✦ карма и предназначение ✦ карьера и финансы ✦ денежный прогноз ✦ детская карта ✦&nbsp;</span>
+            </div>
+        </div>
+
+        <!-- ============ УСЛУГИ ============ -->
+        <section class="services section" id="services">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">меню от звёзд ✦</span>
+                    <h2 class="section-title">Выбери свой <span class="grad">разбор</span></h2>
+                    <p class="section-sub">Нажми на любую карточку — расскажу, что внутри, сколько стоит и сколько ждать</p>
+                </div>
+
+                <div class="services-grid" id="servicesGrid">
+                    <button class="service-card reveal" type="button" data-service="1" style="--d:.02s">
+                        <span class="num">01</span><span class="ico">🌞</span>
+                        <span class="name">Соляр</span>
+                        <span class="hint">прогноз на год</span>
+                        <span class="price">2 290 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="2" style="--d:.04s">
+                        <span class="num">02</span><span class="ico">💞</span>
+                        <span class="name">Синастрия</span>
+                        <span class="hint">совместимость</span>
+                        <span class="price">2 990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="3" style="--d:.06s">
+                        <span class="num">03</span><span class="ico">🔥</span>
+                        <span class="name">СЗД</span>
+                        <span class="hint">зажги своё Солнце</span>
+                        <span class="price">990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="4" style="--d:.08s">
+                        <span class="num">04</span><span class="ico">🌷</span>
+                        <span class="name">ВЗД</span>
+                        <span class="hint">зажги свою Венеру</span>
+                        <span class="price">990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="5" style="--d:.10s">
+                        <span class="num">05</span><span class="ico">💸</span>
+                        <span class="name">Карьера и финансы</span>
+                        <span class="hint">найди своё дело</span>
+                        <span class="price">2 990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="6" style="--d:.12s">
+                        <span class="num">06</span><span class="ico">💰</span>
+                        <span class="name">Денежный прогноз</span>
+                        <span class="hint">на год, от ДР до ДР</span>
+                        <span class="price">990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="7" style="--d:.14s">
+                        <span class="num">07</span><span class="ico">🗺️</span>
+                        <span class="name">Натальная карта</span>
+                        <span class="hint">ключ к себе</span>
+                        <span class="price">5 990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="8" style="--d:.16s">
+                        <span class="num">08</span><span class="ico">📍</span>
+                        <span class="name">Локальная карта</span>
+                        <span class="hint">твой город силы</span>
+                        <span class="price">2 490 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="9" style="--d:.18s">
+                        <span class="num">09</span><span class="ico">🌌</span>
+                        <span class="name">Карма и предназначение</span>
+                        <span class="hint">зачем ты здесь</span>
+                        <span class="price">2 990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="10" style="--d:.20s">
+                        <span class="num">10</span><span class="ico">🌀</span>
+                        <span class="name">Кармическая задача</span>
+                        <span class="hint">на личный год</span>
+                        <span class="price">990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="11" style="--d:.22s">
+                        <span class="num">11</span><span class="ico">🎬</span>
+                        <span class="name">Марафон по совместимости</span>
+                        <span class="hint">3 дня интенсив</span>
+                        <span class="price">2 990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="12" style="--d:.24s">
+                        <span class="num">12</span><span class="ico">📓</span>
+                        <span class="name">Методичка Astro sims</span>
+                        <span class="hint">для женщин и о женщинах</span>
+                        <span class="price">1 990 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="13" style="--d:.26s">
+                        <span class="num">13</span><span class="ico">🌙</span>
+                        <span class="name">Лунар</span>
+                        <span class="hint">прогноз на месяц</span>
+                        <span class="price">590 ₽</span>
+                    </button>
+                    <button class="service-card reveal" type="button" data-service="14" style="--d:.28s">
+                        <span class="num">14</span><span class="ico">🧸</span>
+                        <span class="name">Детская натальная карта</span>
+                        <span class="hint">таланты ребёнка</span>
+                        <span class="price">2 590 ₽</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- ============= УСЛУГИ ============= -->
-        <div class="services-wrapper" id="services">
-            <h2 class="section-title"><span>УСЛУГИ</span></h2>
-
-            <div class="services-grid" id="servicesGrid">
-                <div class="service-item" data-service="1">
-                    <span class="num">1</span> Соляр
-                </div>
-                <div class="service-item" data-service="2">
-                    <span class="num">2</span> Синастрия
-                </div>
-                <div class="service-item" data-service="3">
-                    <span class="num">3</span> СЗД
-                </div>
-                <div class="service-item" data-service="4">
-                    <span class="num">4</span> ВЗД
-                </div>
-                <div class="service-item" data-service="5">
-                    <span class="num">5</span> Карьера и финансы
-                </div>
-                <div class="service-item" data-service="6">
-                    <span class="num">6</span> Денежный прогноз на год
-                </div>
-                <div class="service-item" data-service="7">
-                    <span class="num">7</span> Натальная карта
-                </div>
-                <div class="service-item" data-service="8">
-                    <span class="num">8</span> Локальная карта
-                </div>
-                <div class="service-item" data-service="9">
-                    <span class="num">9</span> Карма и предназначение
-                </div>
-                <div class="service-item" data-service="10">
-                    <span class="num">10</span> Кармическая задача на год
-                </div>
-                <div class="service-item" data-service="11">
-                    <span class="num">11</span> Марафон по совместимости
-                </div>
-                <div class="service-item" data-service="12">
-                    <span class="num">12</span> Методичка Astro sims
-                </div>
-                <div class="service-item" data-service="13">
-                    <span class="num">13</span> Лунар
-                </div>
-                <div class="service-item" data-service="14">
-                    <span class="num">14</span> Детская натальная карта
-                </div>
-            </div>
-        </div>
-
-        <!-- ============= БЛОК ДЛЯ ЗАКАЗА ============= -->
-        <div class="order-info" id="order">
-            <div>
-                <h3>📋 Для заказа услуг необходимы:</h3>
-                <div class="list">
-                    <span>📅 Дата рождения</span>
-                    <span>⏰ Время рождения</span>
-                    <span>📍 Город рождения</span>
-                </div>
-            </div>
-            <div class="order-badge">✦ точность важна</div>
-        </div>
-
-        <!-- ============= МЕССЕНДЖЕРЫ ============= -->
-        <div class="messengers-title">
-            <p>Если вы уже выбрали желаемую услугу, переходите в любой удобный мессенджер:</p>
-        </div>
-
-        <div class="messengers" id="contacts">
-            <a href="https://t.me/Anastasiya_Bogomolova" target="_blank" rel="noopener noreferrer">
-                📱 Telegram
-            </a>
-            <a href="https://max.ru/u/f9LHodD0cOK61x7AT8ogVD5V8ZCZ9oM8mQQjaphmDa1UoGyhDQ-4Yyiz6XI" target="_blank" rel="noopener noreferrer">
-                📱 Max
-            </a>
-            <a href="https://vk.ru/im/convo/31568583?tab=all" target="_blank" rel="noopener noreferrer">
-                📱 VK
-            </a>
-            <a href="https://wa.me/9080542979" target="_blank" rel="noopener noreferrer">
-                📱 WhatsApp
-            </a>
-        </div>
-
-        <!-- ============= ФУТЕР (обновлён) ============= -->
-        <footer class="footer">
-            <div class="footer-top">
-
-                <!-- Блок с контактной информацией — теперь с заголовком и выравниванием по левому краю -->
-                <div class="footer-legal">
-                    <div class="footer-title">КОНТАКТНАЯ ИНФОРМАЦИЯ</div>
-                    <div class="ip">Самозанятая: Богомолова Анастасия Владимировна</div>
-                    <div class="inn">ИНН: 745012860318</div>
-                    <div class="email">bogomolovaav86@mail.ru</div>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                Все материалы носят информационно-образовательный характер и не являются медицинской, психотерапевтической или иной лицензируемой деятельностью.
-            </div>
-            <div class="footer-bottom">
-                © 2026 Анастасия Богомолова. Все права защищены.
-            </div>
-        </footer>
-
-    </div>
-
-    <!-- ============================================================ -->
-    <!-- МОДАЛЬНОЕ ОКНО -->
-    <!-- ============================================================ -->
-
-    <div class="modal-overlay" id="modalOverlay">
-        <div class="modal">
-            <button class="modal-close" id="modalClose">✕</button>
-            <div class="modal-content" id="modalContent">
-                <!-- Содержимое подставляется через JavaScript -->
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // ============================================================
-        // ДАННЫЕ ДЛЯ УСЛУГ (1–14)
-        // ============================================================
-
-        const servicesData = {
-            1: {
-                title: 'Соляр (прогноз на год)',
-                description: 'Соляр - это персональный астрологический прогноз на год. В котором рассматриваются самые яркие вероятные события в жизни человека на будущий год, энергетический фон всего года. Что лучше всего совершить в этом году, а какие действия стоит отложить на следующие года, потому что они не принесут результата. В результате, вы получите полное понимание о том, как пройдёт ваш год. Все ваши планы будут реализовываться максимально быстро и благоприятно, поскольку вы будете знать, когда лучше действовать.',
-                price: '2 290 ₽',
-                duration: '2-3 дня'
-            },
-            2: {
-                title: 'Синастрия (совместимость)',
-                description: 'Синастрия - это гороскоп совместимости. В данной услуге одна карта накладывается на другую и производится сравнение двух натальных карт на предмет совместимости и анализа взаимоотношений двух людей: - вы сможете узнать, возможны ли серьезные отношения/брак с данным партнером. Или отношения все равно ведут к расставанию; - поймёте, какие трудности могут возникать в отношениях. В каких моментах могут быть недопонимания; - также получите подробную информацию о партнере: в каких девушек он влюбляется, на какой девушке готов будет жениться, что ожидает от отношений; - поймете, будет ли в вашей паре повышенная конфликтность, борьба за лидерство и будете ли вы способны идти на компромиссы;- узнаете, для чего вам эти отношения, для чего вы встретились; - для чего партнер пришел в вашу жизнь. В чем смысл этих отношений.',
-                price: '2 990 ₽',
-                duration: '2-4 дня'
-            },
-            3: {
-                title: 'СЗД',
-                description: 'СЗД - это Солнце Зажигающие Действия. Солнце в натальной карте отвечает за вашу энергию, самооценку и увлеченность. Зажженное Солнце гарантирует вам успех во всех сферах жизни. При зажженном Солнце человек способен быть гибким, обходить любые препятствия на пути, покорять вершины, стремительно менять вектор своей жизни в лучшую сторону! Солнце Зажигающие Действия – это список конкретных индивидуальных действий, выполнение которых может вывести вас на новый уровень жизни! Регулярное выполнение этих действий способствует проработке вашего Солнца и улучшению всех сфер в вашей жизни. Вам нужно СЗД, если: - у вас постоянно нет сил и энергии; - нет уверенности в себе и своих силах; - у вас не складываются отношения с людьми; - ежедневно проживаете день сурка; - постоянная нехватка денег, не складывается с работой. Но если вы будете выполнять СЗД на ежедневной основе, вы заметите разницу: - появится уверенность в себе; - способность преодолевать любые, даже самые серьезные препятствия; - для раскрытия и демонстрации своих талантов; - ваша жизнь станет яркой и разнообразной; - улучшится личная жизнь; - вырастут доходы. Прокаченное Солнце погрузит вас в состояние изобилия, ваша жизнь наполнится любовью, новыми интересами, хобби, знакомствами, впечатлением и пониманием. Ну и, конечно же, значительно улучшится ваше финансовое состояние.',
-                price: '990 ₽',
-                duration: '1 день'
-            },
-            4: {
-                title: 'ВЗД',
-                description: 'ВЗД - это Венера Зажигающие Действия. ВЗД – это конкретный индивидуальный план действий, основанный на вашей натальной карте, который поможет вам избавиться от всех проблем и зажечь вашу Венеру! Венера в натальной карте – это ваша внутренняя женщина. Эта планета отвечает за внутреннюю гармонию, красоту и любовь. Не секрет, что самые частые запросы в сфере астрологии связаны с темой отношений, любви и брака. Самая главная мечта каждой девушки – найти идеального партнера для семьи. Венера пробуждает в вас женщину, помогает стать более женственной и сексуальной. Зная свою Венеру, прорабатывая ее, женщина избавляется от проблем со здоровьем, проблем в личной жизни проблем с самооценкой. Она умеет правильно расставлять границы, знает себе цену, умеет принимать комплименты и подарки от мужчин и принимает себя такой, какая она есть. Но если ваша Венера ослаблена, то в вас нет той самой женской энергии, которая притягивает мужчин. Знаете, есть много женщин, которые окружены вниманием, подарками, комплиментами от противоположного пола, а есть те, которым почему-то не везет в любви. Все дело в Венере! У одних женщин она прокаченная, сильная, а у других – слабая. Если вы узнали себя в этой женщине, то пора срочно прокачивать свою Венеру! Вам нужна услуга ВЗД, если: - мужчины не обращают на вас достаточного количества внимания; - вам всё время попадаются «не те» мужчины либо отсутствуют отношения долгое время; - у вас есть проблемы с самооценкой и принятием себя; - вам не удается найти гармонию с партнером в ваших взаимоотношениях; - вы часто раздражены и депрессивны; - у вас есть лишний вес и проблемы с кожей; - вы не верите комплиментам, не умеете принимать подарки. Астрологическая практика показывает, что девушкам, которые сталкиваются с такими проблемами, в 95% случаев достаточно прокачать свою Венеру, чтобы прийти к полной гармонии с собой и решить все эти проблемы.',
-                price: '990 ₽',
-                duration: '1 день'
-            },
-            5: {
-                title: 'Карьера и финансы',
-                description: 'Каждый человек хочет заниматься любимым делом и хорошо зарабатывать при этом. А для этого важно верно выбрать свою дорогу в жизни, реализовать свой потенциал и правильно определить свои успешные сферы деятельности. Если вы не можете найти себя, вам надоела ваша работа, вы чувствуете, что вас обесценивают и есть ощущение, что вы находитесь не в своей тарелке, то эта услуга определенно станет тем самым инструментом, который приведет вас к смене рода деятельности, любви к своему делу и огромному росту дохода. Гороскоп карьеры расскажет обо всех сферах деятельности, в которых вас ждет успех, прекрасный заработок в лёгкости и быстрое развитие. В гороскопе карьеры и финансов будет информация: - как открыть ваш денежный поток. Вы узнаете о денежных привычках, которые помогут в разы увеличить ваш доход в лёгкости; - как правильно распоряжаться своими деньгами, что делать с уже имеющимися накоплениями, какие действия предпринимать. И на что лучше тратить, чтобы денег становилось только больше; - какие сферы деятельности принесут вам огромные деньги; - какие сферы деятельности можно выбрать, чтобы использовать их как подработку; - каких стратегий развития вам стоит придерживаться; - стоит ли начинать свой бизнес, уходить на фриланс или стоит развиваться в найме; - какие должны быть условия на работе, чтобы вы чувствовали себя гармонично и уверенно. Какая атмосфера заряжает вас на успех; - гороскоп карьеры также предоставляет информацию о вашем стиле работы, предпочтениях в работе, в лидерских качествах и способностях к управлению; - профессии, связанные с вашим предназначением. Каждый человек мечтает найти дело всей своей жизни, гореть им и, одновременно с этим, хорошо зарабатывать. Для этого очень важно найти свой путь, выбрать верную сферу деятельности, определить свой потенциал и делать стремительные шаги к развитию.',
-                price: '2 990 ₽',
-                duration: '2-4 дня'
-            },
-            6: {
-                title: 'Денежный прогноз на год',
-                description: 'В денежном прогнозе на год вы узнаете: – Общий финансовый фон года и ваш подход к деньгам в этом году. – Узнаете как именно вам зарабатывать деньги в этом году. Прям конкретные шаги. – Через что ещё будут приходить к вам деньги. Прогноз делается на год, от ДР до следующего ДР.',
-                price: '990 ₽',
-                duration: '1 день'
-            },
-            7: {
-                title: 'Натальная карта',
-                description: 'Натальная карта - это настоящий ключ к разгадке ваших талантов, возможностей и жизненного пути. Это подробнейший анализ вашей личности, предпочтений, мыслей, разговоров и то, как нас воспринимают другие люди. Натальная карта отвечает на любые вопросы, касаемые вашего «я», вашей личности. В натальной карте вы найдете ответы на все самые важные вопросы своей жизни. Например, такие как: какие самые сильные стороны и как их использовать? В чем мои таланты? С помощью чего я могу расслабиться и быстро прийти в себя (конкретный список действий)? Какой у меня склад ума, как я лучше воспринимаю информацию? Какой уровень энергии во мне от рождения, как им правильно пользоваться? На что я всегда буду готов направить свою энергию? В чем мой самый главный потенциал? И многое другое. В натальной карте вы встретите отдельный раздел о вашей личной жизни, где будет подробно рассказано: - какой партнёр вас привлекает, как вы представляете любовь, ваш взгляд на брак; - где вы можете встретить своего суженного; - какие отношения будут складываться в жизни, как они будут завязываться. Ваш взгляд на сферу отношений; - ваши сексуальные предпочтения. В натальной карте вы встретите отдельный раздел о вашей карьере и работе, где будет подробно рассказано: - в каких сферах вы сможете заработать свой финансовый максимум. Где максимальное количество денег для вас; - какая атмосфера вам необходима для достижения целей; - какая работа вас будет угнетать, какую точно не стоит выбирать; - какая работа будет приносить удовольствие и радость. Также в натальной карте вы найдете информацию о своем предназначении. Для чего вы пришли в этот мир, путь души и ваше предназначение.',
-                price: '5 990 ₽',
-                duration: '5-10 дней'
-            },
-            8: {
-                title: 'Локальная карта',
-                description: 'Данная услуга поможет вам выбрать самый лучший и удачный для вас город! Эта услуга уникальна тем, что вы получите точные знания о том, в какой сфере вас ожидает успех в том или ином городе. Данный гороскоп содержит сравнительный анализ вашего города рождения или настоящего места проживания и городов, которые вы рассматриваете для переезда, по всем сферам в вашей жизни: ощущения, комфорт, самовыражение, финансы, работа, здоровье и личная жизнь. Данный гороскоп - это карта совместимости вас и конкретного города. *В один гороскоп входит два/три города.',
-                price: '2 490 ₽',
-                duration: '3 дня'
-            },
-            9: {
-                title: 'Карма и предназначение',
-                description: 'Кармическое предназначение - это персональный астрологический разбор, который помогает понять ваши глубинные задачи души, смысл вашей жизни, причины повторяющихся ситуаций и направление, в котором вам важно развиваться в этой жизни. Вы узнаете: - анализ вашей кармы. Какие конкретно задачи у вас в этой жизни. Зачем вы пришли в этот мир в этот раз. В чем смысл вашей жизни? - карму на бытовом (земном) уровне; - сферы жизни, на которые повлияет ваша карма; - кармические долги (если есть), в чем они заключаются; - какая будет расплата именно у вас, если вы пойдете против своего предназначения? - в чём именно ваша ОСОБЕННОСТЬ для мира? Что конкретно вы можете дать миру?',
-                price: '2 990 ₽',
-                duration: '2-4 дня'
-            },
-            10: {
-                title: 'Кармическая задача на год',
-                description: 'Индивидуальный кармический прогноз на год. С помощью прогноза у вас будет понимание на что вас будет проверять ваш личный год от ДР до ДР. На что нужно сделать упор. Где нужно подстелить соломку.',
-                price: '990 ₽',
-                duration: '1-2 дня'
-            },
-            11: {
-                title: 'Марафон по совместимости',
-                description: 'Интенсивный 3-дневный марафон, посвящённый анализу совместимости в парах и не только. Совместимость можно посмотреть с любым человеком (муж, подруга, сестра, брат, ребенок, начальник, любовник, сосед и т.д). Короткие видео, практические задания и понятные методички. Идеально для пар, которые хотят лучше понять друг друга и укрепить отношения.',
-                price: '2 990 ₽',
-                duration: '3 дня'
-            },
-            12: {
-                title: 'Методичка Astro sims',
-                description: 'Проект для женщин и о женщинах :) То, о чем чаще всего не говорят астрологи и молчат даже на больших курсах. Уроки с астрологическими советами, которые облегчают и улучшают жизнь. *но предупреждаю сразу, тут будут не только «добренькие» советы. Расскажу даже как манипулировать людьми и добиваться от них того, ЧЕГО ХОЧЕШЬ ИМЕННО ТЫ 🤭',
-                price: '1 990 ₽',
-                duration: 'самостоятельная'
-            },
-            13: {
-                title: 'Лунар (прогноз на месяц)',
-                description: 'Лунар - это прогноз на ближайший месяц. Главная планета Лунара - Луна, она покажет главную тему, которая будет фокусом месяца. Какой эмоциональный фон вас будет сопровождать. Также глянем куда попал Асцендент в Лунаре, он покажет атмосферу месяца. + дам совет на месяц 🤝',
-                price: '590 ₽',
-                duration: '1 день'
-            },
-            14: {
-                title: 'Детская натальная карта',
-                description: 'Астрологический анализ личности вашего ребёнка. Узнайте его врожденные таланты, слабые стороны, характер и предрасположенности. Помогите вашему ребёнку правильно развиваться и найти свой путь с самого детства.',
-                price: '2 590 ₽',
-                duration: '2-4 дня'
-            }
-        };
-
-        // ============================================================
-        // ОТКРЫТИЕ / ЗАКРЫТИЕ МОДАЛЬНОГО ОКНА
-        // ============================================================
-
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalContent = document.getElementById('modalContent');
-        const modalClose = document.getElementById('modalClose');
-
-        function openModal(serviceId) {
-            const data = servicesData[serviceId];
-            if (!data) return;
-
-            modalContent.innerHTML = `
-                <h2 class="modal-title">${data.title}</h2>
-                <div class="modal-body">
-                    <p>${data.description}</p>
-                    <div class="modal-info">
-                        <span>💰 Стоимость: ${data.price}</span>
-                        <span>⏱ Длительность: ${data.duration}</span>
+        <!-- ============ КАК ЗАКАЗАТЬ ============ -->
+        <section class="order section" id="order">
+            <div class="container order-card reveal">
+                <div class="order-left">
+                    <h3 class="order-title">Что нужно для заказа?</h3>
+                    <p class="order-sub">Всего три вещи — и звёзды в твоих руках</p>
+                    <div class="order-steps">
+                        <span class="order-chip">📅 Дата рождения</span>
+                        <span class="order-chip">⏰ Время рождения</span>
+                        <span class="order-chip">📍 Город рождения</span>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <a href="#contacts" class="btn" style="border: 1.5px solid #a68b75; padding: 10px 30px; border-radius: 60px; text-decoration: none; color: #2d2620; transition: all 0.25s ease; display: inline-block;" 
-                       onmouseover="this.style.background='#a68b75'; this.style.color='#fff'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 24px rgba(166,139,117,0.3)'"
-                       onmouseout="this.style.background='transparent'; this.style.color='#2d2620'; this.style.transform='none'; this.style.boxShadow='none'">
-                        Заказать услугу
-                    </a>
-                    <button class="btn-close-modal" onclick="closeModal()" style="border: none; background: transparent; color: #7a6c5e; cursor: pointer; font-size: 14px; text-decoration: underline;">
-                        Закрыть
-                    </button>
+                <div class="order-badge">
+                    <span class="order-badge-star">✦</span>
+                    <span>точность важна — время с точностью до минуты</span>
                 </div>
-            `;
+            </div>
+        </section>
 
-            modalOverlay.style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-        }
+        <!-- ============ КОНТАКТЫ / МЕССЕНДЖЕРЫ ============ -->
+        <section class="contacts section" id="contacts">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-kicker">выбрала разбор?</span>
+                    <h2 class="section-title">Пиши в <span class="grad">мессенджер</span></h2>
+                    <p class="section-sub">Отвечаю лично — выбирай, где тебе удобнее общаться</p>
+                </div>
+                <div class="messengers reveal" style="--d:.1s">
+                    <a class="msg tg" href="https://t.me/Anastasiya_Bogomolova" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M9.04 15.51 8.9 19.1c.36 0 .52-.16.71-.35l1.7-1.63 3.53 2.59c.65.36 1.11.17 1.29-.6l2.34-10.97c.21-.97-.35-1.35-.99-1.11L4.71 11.3c-.94.36-.93.89-.16 1.13l3.5 1.09 8.13-5.12c.38-.25.73-.11.44.14l-7.58 6.97Z"/></svg>
+                        Telegram
+                    </a>
+                    <a class="msg max" href="https://max.ru/u/f9LHodD0cOK61x7AT8ogVD5V8ZCZ9oM8mQQjaphmDa1UoGyhDQ-4Yyiz6XI" target="_blank" rel="noopener noreferrer">
+                        <span class="msg-emoji">💬</span> Max
+                    </a>
+                    <a class="msg vk" href="https://vk.ru/im/convo/31568583?tab=all" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.72 17.85c-5.4 0-8.49-3.7-8.62-9.85h2.71c.09 4.51 2.08 6.42 3.66 6.81V8h2.55v3.89c1.56-.17 3.2-1.95 3.75-3.89h2.55c-.42 2.38-2.2 4.16-3.46 4.88 1.26.59 3.29 2.14 4.06 4.97h-2.81c-.6-1.87-2.1-3.32-4.09-3.52v3.52h-.31Z"/></svg>
+                        VK
+                    </a>
+                    <a class="msg wa" href="https://wa.me/9080542979" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.4 15.2L2.1 22l4.94-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.1 15.08l-.3-.18-2.93.9.9-2.86-.2-.31a8.1 8.1 0 0 1 6.63-12.63Zm-3.6 3.6c-.18 0-.47.07-.72.34-.24.27-.94.92-.94 2.24s.96 2.6 1.1 2.78c.13.18 1.87 2.98 4.6 4.06 2.27.9 2.73.72 3.23.67.5-.04 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.11-.25-.18-.52-.31s-1.6-.79-1.85-.88c-.25-.09-.43-.13-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.13-.42-2.15-1.33-.8-.71-1.33-1.59-1.49-1.86-.16-.27-.02-.42.12-.55.12-.12.27-.32.4-.48.14-.16.18-.27.28-.45.09-.18.04-.34-.02-.47-.07-.14-.6-1.46-.83-2-.21-.5-.43-.5-.6-.51h-.53Z"/></svg>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
 
-        function closeModal() {
-            modalOverlay.style.display = 'none';
-            document.body.style.overflow = 'auto';
-        }
+        <!-- ============ ФУТЕР ============ -->
+        <footer class="footer">
+            <div class="container footer-inner">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <span class="logo-mark">✦</span> Анастасия Богомолова
+                        <em>твоя подружка астролог</em>
+                    </div>
+                    <div class="footer-legal">
+                        <div class="footer-title">Контактная информация</div>
+                        <div>Самозанятая: Богомолова Анастасия Владимировна</div>
+                        <div>ИНН: 745012860318</div>
+                        <a href="mailto:bogomolovaav86@mail.ru">bogomolovaav86@mail.ru</a>
+                    </div>
+                    <nav class="footer-nav">
+                        <a href="#services">услуги</a>
+                        <a href="#order">как заказать</a>
+                        <a href="#contacts">контакты</a>
+                    </nav>
+                </div>
+                <div class="footer-bottom">
+                    Все материалы носят информационно-образовательный характер и не являются медицинской, психотерапевтической или иной лицензируемой деятельностью.
+                </div>
+                <div class="footer-bottom">© 2026 Анастасия Богомолова. Все права защищены. Сделано под звёздами ✦</div>
+            </div>
+        </footer>
+    </div>
 
-        modalClose.addEventListener('click', closeModal);
+    <!-- ============ МОДАЛЬНОЕ ОКНО УСЛУГИ ============ -->
+    <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-modal="true">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">✕</button>
+            <div class="modal-content" id="modalContent"></div>
+        </div>
+    </div>
 
-        modalOverlay.addEventListener('click', function(e) {
-            if (e.target === modalOverlay) {
-                closeModal();
-            }
-        });
-
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                closeModal();
-            }
-        });
-
-        // ============================================================
-        // НАВЕШИВАЕМ ОБРАБОТЧИКИ НА ВСЕ УСЛУГИ (1–14)
-        // ============================================================
-
-        document.querySelectorAll('.service-item').forEach(function(item) {
-            item.addEventListener('click', function() {
-                const serviceId = this.dataset.service;
-                if (serviceId) {
-                    openModal(serviceId);
-                }
-            });
-            item.style.cursor = 'pointer';
-        });
-    </script>
-
+    <script src="js/main.js"></script>
 </body>
 </html>
